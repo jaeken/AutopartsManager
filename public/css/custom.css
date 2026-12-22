@@ -1,0 +1,29 @@
+body { background: #f3f6f7; color: #173448; }
+header { background: #122c3d; }
+.brand, .brand:hover { color: white; font-size: 1.25rem; padding: 1rem 0; }
+.brand strong { color: #74e6c6; }
+.nav-link { padding: 1.25rem .8rem; color: #d3e2e8; border-bottom: 3px solid transparent; }
+.nav-link:hover, .nav-link[aria-current] { color: white; border-color: #74e6c6; }
+a, a:hover { color: #006955; }
+.eyebrow { color: #536977; font-size: .79rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+h1, h2 { font-weight: 700; letter-spacing: -.025em; }
+.summary, .attention, .panel { background: white; border: 1px solid #d6e0e5; border-radius: .65rem; }
+.summary, .attention { padding: 1.35rem; }
+.summary { display: block; font-weight: 600; }
+.summary:hover { border-color: #00745c; text-decoration: none; }
+.summary span, .summary strong { display: block; color: #173448; }
+.summary strong { font-size: 2.5rem; margin: .4rem 0; }
+.attention { border-left: .35rem solid #e29b29; }
+.btn-dark { background: #163549; }
+.table { color: #173448; }
+.table th { background: #e6edf0; border-top: 0; white-space: nowrap; }
+.table td, .table th { padding: 1rem; vertical-align: middle; }
+.badge { color: #794500; background: #ffebbd; font-size: .82rem; padding: .4em .65em; }
+@media (max-width: 767px) {
+    .brand { width: 100%; padding-bottom: .3rem; }
+    .nav { width: 100%; justify-content: space-between; }
+    .nav-link { padding: .8rem .1rem; font-size: .85rem; }
+    .summary { padding: 1rem; }
+    .summary strong { float: right; font-size: 1.6rem; margin: -1rem 0 0; }
+    h1 { font-size: 2rem; }
+}
