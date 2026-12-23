@@ -14,6 +14,12 @@ Route::get('/', function () {
 Route::get('/parts', [PartController::class, 'index'])
     ->name('parts.index');
 
+Route::get('/parts/create', [PartController::class, 'create'])
+    ->name('parts.create');
+
+Route::post('/parts', [PartController::class, 'store'])
+    ->name('parts.store');
+
 // Categories
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');

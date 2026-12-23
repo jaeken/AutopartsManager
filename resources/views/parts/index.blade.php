@@ -3,6 +3,8 @@
 @section('title', 'Parts')
 
 @section('content')
+    <a href="{{ route('parts.create') }}" class="btn btn-primary mb-3">Add Part</a>
+
     <div class="table-responsive panel">
         <table class="table mb-0" aria-label="Parts">
             <thead>
