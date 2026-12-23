@@ -17,23 +17,28 @@
                 <th scope="col">Stock</th>
                 <th scope="col">Minimum</th>
                 <th scope="col">Status</th>
+                <th scope="col">Actions</th>
             </tr>
             </thead>
             <tbody>
             @forelse($parts as $part)
                 <tr>
                     <td>{{ $part->sku }}</td>
-                    <td>{{ $part->name }}</td>
+                    <td><a href="{{ route('parts.show', $part->id) }}">{{ $part->name }}</a></td>
                     <td>{{ $part->category->name }}</td>
                     <td>{{ $part->supplier?->name ?? 'Unassigned' }}</td>
                     <td>&euro;{{ number_format($part->price, 2) }}</td>
                     <td>{{ $part->quantity }}</td>
                     <td>{{ $part->minimum_stock }}</td>
                     <td>@include('parts.status')</td>
+                    <td class="text-nowrap">
+                        <a href="{{ route('parts.edit', $part->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        @include('parts.delete')
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="text-center">No parts yet.</td>
+                    <td colspan="9" class="text-center">No parts yet.</td>
                 </tr>
             @endforelse
             </tbody>

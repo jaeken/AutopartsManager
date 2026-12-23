@@ -37,6 +37,47 @@ class PartController extends Controller
             ->with('success', 'Part created successfully.');
     }
 
+    public function show($id)
+    {
+        $part = Part::with(['category', 'supplier'])->find($id);
+        abort_if(!$part, 404);
+
+        return view('parts.show', compact('part'));
+    }
+
+    public function edit($id)
+    {
+        $part = Part::find($id);
+        abort_if(!$part, 404);
+
+        $categories = Category::orderBy('name')->get();
+        $suppliers = Supplier::orderBy('name')->get();
+
+        return view('parts.edit', compact('part', 'categories', 'suppliers'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $part = Part::find($id);
+        abort_if(!$part, 404);
+
+        $this->savePart($request, $part);
+
+        return redirect()->route('parts.index')
+            ->with('success', 'Part updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        $part = Part::find($id);
+        abort_if(!$part, 404);
+
+        $part->delete();
+
+        return redirect()->route('parts.index')
+            ->with('success', 'Part deleted successfully.');
+    }
+
     private function savePart(Request $request, Part $part)
     {
         $validated = $request->validate([

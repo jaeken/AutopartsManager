@@ -23,7 +23,7 @@
                 @forelse($supplier->parts as $part)
                     <tr>
                         <td>{{ $part->sku }}</td>
-                        <td>{{ $part->name }}</td>
+                        <td><a href="{{ route('parts.show', $part->id) }}">{{ $part->name }}</a></td>
                         <td>{{ $part->category?->name ?? 'Unassigned' }}</td>
                         <td>&euro;{{ number_format($part->price, 2) }}</td>
                         <td>{{ $part->quantity }}</td>

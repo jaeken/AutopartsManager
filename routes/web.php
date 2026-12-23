@@ -20,6 +20,22 @@ Route::get('/parts/create', [PartController::class, 'create'])
 Route::post('/parts', [PartController::class, 'store'])
     ->name('parts.store');
 
+Route::get('/parts/{id}', [PartController::class, 'show'])
+    ->whereNumber('id')
+    ->name('parts.show');
+
+Route::get('/parts/{id}/edit', [PartController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('parts.edit');
+
+Route::put('/parts/{id}', [PartController::class, 'update'])
+    ->whereNumber('id')
+    ->name('parts.update');
+
+Route::delete('/parts/{id}', [PartController::class, 'destroy'])
+    ->whereNumber('id')
+    ->name('parts.destroy');
+
 // Categories
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
