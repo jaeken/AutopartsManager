@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 
+
 Route::get('/', function () {
     return view('home');
 })->name('home');
@@ -24,3 +25,6 @@ Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])
 Route::put('/categories/{id}', [CategoryController::class, 'update'])
     ->whereNumber('id')
     ->name('categories.update');
+    Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])
+    ->whereNumber('id')
+    ->name('categories.destroy');

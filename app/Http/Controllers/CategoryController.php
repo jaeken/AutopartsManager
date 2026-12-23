@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
@@ -70,5 +71,26 @@ public function update(Request $request, $id)
 
     return redirect()->route('categories.index')
         ->with('success', 'Category updated successfully.');
+}
+public function destroy($id)
+{
+    return DB::transaction(function () use ($id) {
+
+        $category = Category::lockForUpdate()->find($id);
+
+        abort_if(!$category, 404);
+
+        if ($category->parts()->exists()) {
+
+            return redirect()->route('categories.index')
+                ->with('error', 'Move the parts to another category first.');
+        }
+
+        $category->delete();
+
+        return redirect()->route('categories.index')
+            ->with('success', 'Category deleted successfully.');
+
+    });
 }
 }

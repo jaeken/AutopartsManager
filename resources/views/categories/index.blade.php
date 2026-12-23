@@ -29,15 +29,38 @@
 
                 <tr>
                     <td>{{ $category->id }}</td>
+
                     <td>{{ $category->name }}</td>
+
                     <td>{{ $category->description }}</td>
+
                     <td>{{ $category->parts_count }}</td>
+
                     <td>
-    <a href="{{ route('categories.edit', $category->id) }}"
-       class="btn btn-warning btn-sm">
-        Edit
-    </a>
-</td>
+
+                        <a href="{{ route('categories.edit', $category->id) }}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form action="{{ route('categories.destroy', $category->id) }}"
+                              method="POST"
+                              class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this category?');">
+
+                            @csrf
+
+                            @method('DELETE')
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
                 </tr>
 
             @empty
@@ -56,7 +79,8 @@
 
 </div>
 
-<a href="{{ route('home') }}" class="btn btn-secondary mt-3">
+<a href="{{ route('home') }}"
+   class="btn btn-secondary mt-3">
     Back to Home
 </a>
 
