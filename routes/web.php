@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PartController;
 use App\Http\Controllers\SupplierController;
 
 
@@ -9,8 +10,11 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-// Parts still uses the preview page.
-Route::view('/parts', 'parts.index')->name('parts.index');
+// Parts
+Route::get('/parts', [PartController::class, 'index'])
+    ->name('parts.index');
+
+// Categories
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
 

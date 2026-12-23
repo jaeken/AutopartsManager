@@ -18,36 +18,22 @@
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td>BRK-101</td>
-                <td>Front brake pads</td>
-                <td>Brakes</td>
-                <td>Malta Parts</td>
-                <td>€48.50</td>
-                <td>2</td>
-                <td>6</td>
-                <td><span class="badge">Low stock</span></td>
-            </tr>
-            <tr>
-                <td>FLT-204</td>
-                <td>Oil filter</td>
-                <td>Filters</td>
-                <td>Island Auto</td>
-                <td>€12.00</td>
-                <td>8</td>
-                <td>4</td>
-                <td>In stock</td>
-            </tr>
-            <tr>
-                <td>FLT-305</td>
-                <td>Air filter</td>
-                <td>Filters</td>
-                <td>Island Auto</td>
-                <td>€19.90</td>
-                <td>5</td>
-                <td>5</td>
-                <td>In stock</td>
-            </tr>
+            @forelse($parts as $part)
+                <tr>
+                    <td>{{ $part->sku }}</td>
+                    <td>{{ $part->name }}</td>
+                    <td>{{ $part->category->name }}</td>
+                    <td>{{ $part->supplier?->name ?? 'Unassigned' }}</td>
+                    <td>&euro;{{ number_format($part->price, 2) }}</td>
+                    <td>{{ $part->quantity }}</td>
+                    <td>{{ $part->minimum_stock }}</td>
+                    <td>@include('parts.status')</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="8" class="text-center">No parts yet.</td>
+                </tr>
+            @endforelse
             </tbody>
         </table>
     </div>

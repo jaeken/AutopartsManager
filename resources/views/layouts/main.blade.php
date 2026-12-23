@@ -24,7 +24,9 @@
     @include('partials.alerts')
     <p class="eyebrow">
         Inventory &nbsp; / &nbsp;
-        @if(request()->routeIs('suppliers.*'))
+        @if(request()->routeIs('parts.*'))
+            Parts
+        @elseif(request()->routeIs('suppliers.*'))
             Suppliers
         @elseif(request()->routeIs('categories.*'))
             Categories
