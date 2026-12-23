@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PartController;
 use App\Http\Controllers\SupplierController;
 
 
@@ -9,8 +10,33 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-// Parts still uses the preview page.
-Route::view('/parts', 'parts.index')->name('parts.index');
+// Parts
+Route::get('/parts', [PartController::class, 'index'])
+    ->name('parts.index');
+
+Route::get('/parts/create', [PartController::class, 'create'])
+    ->name('parts.create');
+
+Route::post('/parts', [PartController::class, 'store'])
+    ->name('parts.store');
+
+Route::get('/parts/{id}', [PartController::class, 'show'])
+    ->whereNumber('id')
+    ->name('parts.show');
+
+Route::get('/parts/{id}/edit', [PartController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('parts.edit');
+
+Route::put('/parts/{id}', [PartController::class, 'update'])
+    ->whereNumber('id')
+    ->name('parts.update');
+
+Route::delete('/parts/{id}', [PartController::class, 'destroy'])
+    ->whereNumber('id')
+    ->name('parts.destroy');
+
+// Categories
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
 

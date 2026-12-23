@@ -38,7 +38,7 @@
 
                     <td>{{ $part->sku }}</td>
 
-                    <td>{{ $part->name }}</td>
+                    <td><a href="{{ route('parts.show', $part->id) }}">{{ $part->name }}</a></td>
 
                     <td>
                         {{ $part->supplier?->name ?? 'Unassigned' }}
