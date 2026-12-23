@@ -22,7 +22,10 @@
 
 <main class="container py-4 py-md-5">
     @include('partials.alerts')
-    <p class="eyebrow">Inventory &nbsp; / &nbsp; Sample data</p>
+    <p class="eyebrow">
+    Inventory &nbsp; / &nbsp;
+    {{ request()->routeIs('categories.*') ? 'Categories' : 'Sample data' }}
+</p>
     <h1 class="mb-4">@yield('title')</h1>
     @yield('content')
 </main>

@@ -30,7 +30,11 @@
                 <tr>
                     <td>{{ $category->id }}</td>
 
-                    <td>{{ $category->name }}</td>
+                   <td>
+    <a href="{{ route('categories.show', $category->id) }}">
+        {{ $category->name }}
+    </a>
+</td>
 
                     <td>{{ $category->description }}</td>
 

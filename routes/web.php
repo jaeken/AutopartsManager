@@ -28,3 +28,6 @@ Route::put('/categories/{id}', [CategoryController::class, 'update'])
     Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])
     ->whereNumber('id')
     ->name('categories.destroy');
+    Route::get('/categories/{id}', [CategoryController::class, 'show'])
+    ->whereNumber('id')
+    ->name('categories.show');

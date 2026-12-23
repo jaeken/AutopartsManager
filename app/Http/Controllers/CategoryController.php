@@ -93,4 +93,12 @@ public function destroy($id)
 
     });
 }
+public function show($id)
+{
+    $category = Category::with('parts.supplier')->find($id);
+
+    abort_if(!$category, 404);
+
+    return view('categories.show', compact('category'));
+}
 }
