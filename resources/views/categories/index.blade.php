@@ -3,28 +3,49 @@
 @section('title', 'Categories')
 
 @section('content')
-    <div class="table-responsive panel">
-        <table class="table mb-0" aria-label="Categories">
-            <thead>
+
+<div class="table-responsive panel">
+
+    <table class="table mb-0">
+
+        <thead>
             <tr>
-                <th scope="col">Category</th>
-                <th scope="col">Description</th>
-                <th scope="col">Parts</th>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Parts</th>
             </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>Brakes</td>
-                <td>Pads, discs and braking components</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>Filters</td>
-                <td>Air, oil and fuel filters</td>
-                <td>2</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-    <a class="d-inline-block mt-4" href="{{ route('home') }}">&larr; Back to overview</a>
+        </thead>
+
+        <tbody>
+
+            @forelse($categories as $category)
+
+                <tr>
+                    <td>{{ $category->id }}</td>
+                    <td>{{ $category->name }}</td>
+                    <td>{{ $category->description }}</td>
+                    <td>{{ $category->parts_count }}</td>
+                </tr>
+
+            @empty
+
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No categories found.
+                    </td>
+                </tr>
+
+            @endforelse
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<a href="{{ route('home') }}" class="btn btn-secondary mt-3">
+    Back to Home
+</a>
+
 @endsection

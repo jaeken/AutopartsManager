@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', function () {
     return view('home');
@@ -8,5 +9,6 @@ Route::get('/', function () {
 
 // Temporary list views for the layout exercise. Replace each with a controller later.
 Route::view('/parts', 'parts.index')->name('parts.index');
-Route::view('/categories', 'categories.index')->name('categories.index');
+Route::get('/categories', [CategoryController::class, 'index'])
+    ->name('categories.index');
 Route::view('/suppliers', 'suppliers.index')->name('suppliers.index');
