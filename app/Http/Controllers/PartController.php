@@ -10,14 +10,62 @@ use Illuminate\Validation\Rule;
 
 class PartController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $parts = Part::with(['category', 'supplier'])
-            ->orderBy('name')
-            ->orderBy('sku')
-            ->get();
+        $validator = validator($request->query(), [
+            'search' => 'nullable|string|max:100',
+            'category' => 'bail|nullable|integer|exists:categories,id',
+            'supplier' => 'bail|nullable|integer|exists:suppliers,id',
+            'stock' => 'nullable|in:in,low,out',
+            'sort' => 'nullable|in:name,sku,price,quantity',
+            'direction' => 'nullable|in:asc,desc',
+        ]);
 
-        return view('parts.index', compact('parts'));
+        if ($validator->fails()) {
+            return redirect()->route('parts.index')->withErrors($validator);
+        }
+
+        $filters = $validator->validated();
+        $query = Part::with(['category', 'supplier']);
+
+        if (isset($filters['search'])) {
+            // Treat % and _ in a SKU as literal characters, not LIKE wildcards.
+            $pattern = '%' . addcslashes($filters['search'], '\\%_') . '%';
+            $query->where(function ($match) use ($pattern) {
+                $match->where('name', 'like', $pattern)
+                    ->orWhere('sku', 'like', $pattern);
+            });
+        }
+
+        if (isset($filters['category'])) {
+            $query->where('category_id', $filters['category']);
+        }
+
+        if (isset($filters['supplier'])) {
+            $query->where('supplier_id', $filters['supplier']);
+        }
+
+        $stock = $filters['stock'] ?? '';
+        if ($stock === 'out') {
+            $query->where('quantity', 0);
+        } elseif ($stock === 'low') {
+            $query->where('quantity', '>', 0)->whereColumn('quantity', '<', 'minimum_stock');
+        } elseif ($stock === 'in') {
+            $query->where('quantity', '>', 0)->whereColumn('quantity', '>=', 'minimum_stock');
+        }
+
+        $sort = $filters['sort'] ?? 'name';
+        $direction = $filters['direction'] ?? 'asc';
+        $query->orderBy($sort, $direction);
+        if ($sort !== 'sku') {
+            $query->orderBy('sku');
+        }
+
+        $parts = $query->get();
+        $categories = Category::orderBy('name')->get();
+        $suppliers = Supplier::orderBy('name')->get();
+
+        return view('parts.index', compact('parts', 'categories', 'suppliers', 'filters', 'sort', 'direction'));
     }
 
     public function create()
