@@ -12,3 +12,8 @@ Route::view('/parts', 'parts.index')->name('parts.index');
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
 Route::view('/suppliers', 'suppliers.index')->name('suppliers.index');
+Route::get('/categories/create', [CategoryController::class, 'create'])
+    ->name('categories.create');
+
+Route::post('/categories', [CategoryController::class, 'store'])
+    ->name('categories.store');

@@ -4,6 +4,11 @@
 
 @section('content')
 
+<a href="{{ route('categories.create') }}"
+   class="btn btn-primary mb-3">
+    Add Category
+</a>
+
 <div class="table-responsive panel">
 
     <table class="table mb-0">
