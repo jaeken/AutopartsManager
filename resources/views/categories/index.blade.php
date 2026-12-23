@@ -19,6 +19,7 @@
                 <th>Category</th>
                 <th>Description</th>
                 <th>Parts</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -31,12 +32,18 @@
                     <td>{{ $category->name }}</td>
                     <td>{{ $category->description }}</td>
                     <td>{{ $category->parts_count }}</td>
+                    <td>
+    <a href="{{ route('categories.edit', $category->id) }}"
+       class="btn btn-warning btn-sm">
+        Edit
+    </a>
+</td>
                 </tr>
 
             @empty
 
                 <tr>
-                    <td colspan="4" class="text-center">
+                    <td colspan="5" class="text-center">
                         No categories found.
                     </td>
                 </tr>

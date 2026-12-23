@@ -17,3 +17,10 @@ Route::get('/categories/create', [CategoryController::class, 'create'])
 
 Route::post('/categories', [CategoryController::class, 'store'])
     ->name('categories.store');
+Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('categories.edit');
+
+Route::put('/categories/{id}', [CategoryController::class, 'update'])
+    ->whereNumber('id')
+    ->name('categories.update');
