@@ -36,6 +36,7 @@
                 <option value="in" @selected(($filters['stock'] ?? '') === 'in')>In stock</option>
                 <option value="low" @selected(($filters['stock'] ?? '') === 'low')>Low stock</option>
                 <option value="out" @selected(($filters['stock'] ?? '') === 'out')>Out of stock</option>
+                <option value="reorder" @selected(($filters['stock'] ?? '') === 'reorder')>Needs reorder</option>
             </select>
         </div>
         <div class="col-md-3 mb-3 mb-md-0">

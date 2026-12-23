@@ -28,6 +28,14 @@
             <dd class="col-sm-9">{{ $part->minimum_stock }}</dd>
             <dt class="col-sm-3">Status</dt>
             <dd class="col-sm-9">@include('parts.status')</dd>
+            <dt class="col-sm-3">Suggested reorder</dt>
+            <dd class="col-sm-9">
+                @if($part->reorderQuantity() > 0)
+                    {{ $part->reorderQuantity() }} {{ Str::plural('unit', $part->reorderQuantity()) }} to reach the minimum
+                @else
+                    No reorder needed
+                @endif
+            </dd>
         </dl>
     </div>
     <a href="{{ route('parts.index') }}" class="btn btn-secondary">Back to Parts</a>

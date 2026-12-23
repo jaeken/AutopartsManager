@@ -35,7 +35,12 @@
                     <td>&euro;{{ number_format($part->price, 2) }}</td>
                     <td>{{ $part->quantity }}</td>
                     <td>{{ $part->minimum_stock }}</td>
-                    <td>@include('parts.status')</td>
+                    <td>
+                        @include('parts.status')
+                        @if($part->reorderQuantity() > 0)
+                            <small class="d-block text-nowrap mt-1">Reorder {{ $part->reorderQuantity() }}</small>
+                        @endif
+                    </td>
                     <td class="text-nowrap">
                         <a href="{{ route('parts.edit', $part->id) }}" class="btn btn-warning btn-sm">Edit</a>
                         @include('parts.delete')
