@@ -2,17 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SupplierController;
 
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-// Temporary list views for the layout exercise. Replace each with a controller later.
+// Parts still uses the preview page.
 Route::view('/parts', 'parts.index')->name('parts.index');
 Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
-Route::view('/suppliers', 'suppliers.index')->name('suppliers.index');
+
 Route::get('/categories/create', [CategoryController::class, 'create'])
     ->name('categories.create');
 
@@ -31,3 +32,28 @@ Route::put('/categories/{id}', [CategoryController::class, 'update'])
     Route::get('/categories/{id}', [CategoryController::class, 'show'])
     ->whereNumber('id')
     ->name('categories.show');
+// Suppliers
+Route::get('/suppliers', [SupplierController::class, 'index'])
+    ->name('suppliers.index');
+
+Route::get('/suppliers/create', [SupplierController::class, 'create'])
+    ->name('suppliers.create');
+
+Route::post('/suppliers', [SupplierController::class, 'store'])
+    ->name('suppliers.store');
+
+Route::get('/suppliers/{id}', [SupplierController::class, 'show'])
+    ->whereNumber('id')
+    ->name('suppliers.show');
+
+Route::get('/suppliers/{id}/edit', [SupplierController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('suppliers.edit');
+
+Route::put('/suppliers/{id}', [SupplierController::class, 'update'])
+    ->whereNumber('id')
+    ->name('suppliers.update');
+
+Route::delete('/suppliers/{id}', [SupplierController::class, 'destroy'])
+    ->whereNumber('id')
+    ->name('suppliers.destroy');

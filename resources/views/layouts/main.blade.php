@@ -14,7 +14,7 @@
         <nav class="nav" aria-label="Main navigation">
             @foreach (['home' => 'Overview', 'parts.index' => 'Parts', 'categories.index' => 'Categories', 'suppliers.index' => 'Suppliers'] as $name => $label)
                 <a class="nav-link" href="{{ route($name) }}"
-                   @if(request()->routeIs($name)) aria-current="page" @endif>{{ $label }}</a>
+                   @if(request()->routeIs(str_replace(".index", ".*", $name))) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
         </nav>
     </div>
@@ -23,9 +23,15 @@
 <main class="container py-4 py-md-5">
     @include('partials.alerts')
     <p class="eyebrow">
-    Inventory &nbsp; / &nbsp;
-    {{ request()->routeIs('categories.*') ? 'Categories' : 'Sample data' }}
-</p>
+        Inventory &nbsp; / &nbsp;
+        @if(request()->routeIs('suppliers.*'))
+            Suppliers
+        @elseif(request()->routeIs('categories.*'))
+            Categories
+        @else
+            Sample data
+        @endif
+    </p>
     <h1 class="mb-4">@yield('title')</h1>
     @yield('content')
 </main>
