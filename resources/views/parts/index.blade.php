@@ -3,7 +3,12 @@
 @section('title', 'Parts')
 
 @section('content')
-    <a href="{{ route('parts.create') }}" class="btn btn-primary mb-3">Add Part</a>
+    @include('parts.filters')
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <strong>{{ $parts->count() }} {{ Str::plural('part', $parts->count()) }}</strong>
+        <a href="{{ route('parts.create') }}" class="btn btn-primary">Add Part</a>
+    </div>
 
     <div class="table-responsive panel">
         <table class="table mb-0" aria-label="Parts">
@@ -38,7 +43,14 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="text-center">No parts yet.</td>
+                    <td colspan="9" class="text-center">
+                        @if(isset($filters['search']) || isset($filters['category']) || isset($filters['supplier']) || isset($filters['stock']))
+                            No parts match these filters.
+                            <a href="{{ route('parts.index') }}">Clear filters</a>
+                        @else
+                            No parts yet.
+                        @endif
+                    </td>
                 </tr>
             @endforelse
             </tbody>
