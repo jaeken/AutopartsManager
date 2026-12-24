@@ -1,13 +1,3 @@
-@php
-    // Keep submitted values after validation, but never render an array in an input.
-    $values = old();
-    foreach ($values as $field => $value) {
-        if (is_array($value) || is_null($value)) {
-            $values[$field] = '';
-        }
-    }
-@endphp
-
 <div class="form-row">
     <div class="form-group col-md-8">
         <label for="name">Part name</label>
