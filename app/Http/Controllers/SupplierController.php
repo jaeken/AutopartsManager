@@ -11,20 +11,26 @@ class SupplierController extends Controller
 {
     public function index(Request $request)
     {
-        $request->validate([
+        $validator = validator($request->query(), [
             'search' => 'nullable|string|max:150',
             'sort' => 'nullable|in:name,email,parts_count',
         ]);
 
-        $search = $request->input('search') ?? '';
-        $sort = $request->input('sort') ?? 'name';
+        if ($validator->fails()) {
+            return redirect()->route('suppliers.index')->withErrors($validator);
+        }
+
+        $filters = $validator->validated();
+        $search = $filters['search'] ?? '';
+        $sort = $filters['sort'] ?? 'name';
 
         $query = Supplier::withCount('parts');
 
         if ($search !== '') {
-            $query->where(function ($filter) use ($search) {
-                $filter->where('name', 'like', '%' . $search . '%')
-                       ->orWhere('email', 'like', '%' . $search . '%');
+            $pattern = '%' . addcslashes($search, '\\%_') . '%';
+            $query->where(function ($filter) use ($pattern) {
+                $filter->where('name', 'like', $pattern)
+                       ->orWhere('email', 'like', $pattern);
             });
         }
 

@@ -5,10 +5,13 @@
     <input type="text"
            id="name"
            name="name"
-           class="form-control"
-           value="{{ old('name', $category->name ?? '') }}"
+           class="form-control @error('name') is-invalid @enderror"
+           value="{{ $values['name'] ?? $category->name ?? '' }}"
            required
            maxlength="100">
+    @error('name')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
 
 </div>
 
@@ -18,8 +21,11 @@
 
     <textarea id="description"
               name="description"
-              class="form-control"
+              class="form-control @error('description') is-invalid @enderror"
               rows="3"
-              maxlength="500">{{ old('description', $category->description ?? '') }}</textarea>
+              maxlength="500">{{ $values['description'] ?? $category->description ?? '' }}</textarea>
+    @error('description')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
 
 </div>
