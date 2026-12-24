@@ -18,4 +18,14 @@ class Part extends Model
     {
         return $this->belongsTo(Supplier::class);
     }
+
+    public function reorderQuantity(): int
+    {
+        return max(0, $this->minimum_stock - $this->quantity);
+    }
+
+    public function scopeNeedsReorder($query)
+    {
+        return $query->whereColumn('quantity', '<', 'minimum_stock');
+    }
 }

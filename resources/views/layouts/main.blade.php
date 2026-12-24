@@ -31,7 +31,7 @@
         @elseif(request()->routeIs('categories.*'))
             Categories
         @else
-            Sample data
+            Overview
         @endif
     </p>
     <h1 class="mb-4">@yield('title')</h1>

@@ -16,7 +16,7 @@ class PartController extends Controller
             'search' => 'nullable|string|max:100',
             'category' => 'bail|nullable|integer|exists:categories,id',
             'supplier' => 'bail|nullable|integer|exists:suppliers,id',
-            'stock' => 'nullable|in:in,low,out',
+            'stock' => 'nullable|in:in,low,out,reorder',
             'sort' => 'nullable|in:name,sku,price,quantity',
             'direction' => 'nullable|in:asc,desc',
         ]);
@@ -46,10 +46,12 @@ class PartController extends Controller
         }
 
         $stock = $filters['stock'] ?? '';
-        if ($stock === 'out') {
+        if ($stock === 'reorder') {
+            $query->needsReorder();
+        } elseif ($stock === 'out') {
             $query->where('quantity', 0);
         } elseif ($stock === 'low') {
-            $query->where('quantity', '>', 0)->whereColumn('quantity', '<', 'minimum_stock');
+            $query->where('quantity', '>', 0)->needsReorder();
         } elseif ($stock === 'in') {
             $query->where('quantity', '>', 0)->whereColumn('quantity', '>=', 'minimum_stock');
         }
